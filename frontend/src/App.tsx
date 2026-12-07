@@ -340,21 +340,17 @@ export function App() {
     <div className="min-h-screen bg-[#F7F6F3] pb-24 text-neutral-950">
       {/* Jet-Black Top Header Block (bankme. inspired) */}
       <header className="sticky top-0 z-30 rounded-b-3xl bg-[#0B0B0D] text-white shadow-lg">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-4">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-4">
           <div className="flex min-w-0 flex-1 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 font-bold text-white">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-sm font-extrabold tracking-tight text-white">
               OP
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <h1 className="truncate text-base font-bold tracking-tight text-white">
-                  Outpass.
-                </h1>
-              </div>
-              <p className="truncate text-xs text-neutral-400">
-                {session?.studentName ? `${session.studentName}` : ''}
-                {session?.hostelRoom ? ` • ${session.hostelRoom}` : ''}
-                {' • '}
+              <h1 className="text-lg font-extrabold leading-tight tracking-tight text-white">
+                Outpass.
+              </h1>
+              <p className="truncate text-[11px] font-medium text-neutral-400">
+                {session?.hostelRoom ? `${session.hostelRoom} • ` : ''}
                 Synced {formatRelativeSync(session?.lastSyncedAt)}
               </p>
             </div>
@@ -507,28 +503,28 @@ export function App() {
       {/* Bottom Mobile Navigation */}
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/95 backdrop-blur-md"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200/80 bg-white/95 backdrop-blur-md"
       >
-        <div className="mx-auto grid max-w-2xl grid-cols-2">
+        <div className="mx-auto grid max-w-2xl grid-cols-2 px-2 py-1">
           <button
             type="button"
             onClick={() => setTab('home')}
-            className={`flex min-h-[60px] flex-col items-center justify-center gap-1 text-xs font-semibold transition ${
+            className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-2xl text-xs font-semibold transition ${
               tab === 'home' ? 'text-neutral-950' : 'text-neutral-400 hover:text-neutral-700'
             }`}
           >
-            <Home className="h-5 w-5" aria-hidden="true" />
-            Home
+            <Home className={`h-5 w-5 ${tab === 'home' ? 'stroke-[2.25]' : ''}`} aria-hidden="true" />
+            <span>Home</span>
           </button>
           <button
             type="button"
             onClick={() => setTab('leaves')}
-            className={`flex min-h-[60px] flex-col items-center justify-center gap-1 text-xs font-semibold transition ${
+            className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-2xl text-xs font-semibold transition ${
               tab === 'leaves' ? 'text-neutral-950' : 'text-neutral-400 hover:text-neutral-700'
             }`}
           >
-            <ListChecks className="h-5 w-5" aria-hidden="true" />
-            My Leaves ({leaves.length})
+            <ListChecks className={`h-5 w-5 ${tab === 'leaves' ? 'stroke-[2.25]' : ''}`} aria-hidden="true" />
+            <span>My Leaves ({leaves.length})</span>
           </button>
         </div>
       </nav>
