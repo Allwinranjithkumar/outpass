@@ -42,6 +42,7 @@ export function LeaveListView({
   const [stepsByLeave, setStepsByLeave] = useState<Record<string, ApprovalStep[]>>({});
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const [cancelError, setCancelError] = useState<string | null>(null);
   const [simulatingId, setSimulatingId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<'All' | LeaveStatus>('All');
   const [query, setQuery] = useState('');
@@ -77,9 +78,12 @@ export function LeaveListView({
   };
 
   const handleCancel = async (leaveId: string) => {
+    setCancelError(null);
     setCancellingId(leaveId);
     try {
       await onCancelLeave(leaveId);
+    } catch (err) {
+      setCancelError(err instanceof Error ? err.message : 'Unable to cancel leave.');
     } finally {
       setCancellingId(null);
     }
@@ -110,6 +114,15 @@ export function LeaveListView({
 
   return (
     <div className="space-y-4">
+      {cancelError && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700"
+        >
+          {cancelError}
+        </div>
+      )}
+
       {/* Search & Status Filter */}
       <div className="space-y-2.5">
         <div className="relative">

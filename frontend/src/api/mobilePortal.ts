@@ -449,10 +449,30 @@ export const mobilePortalApi = {
       stored.accessToken
     );
 
-    const { leaves } = await this.getLeaves();
+    const { leaves } = await this.getLeaves().catch(() => ({ leaves: [] as LeaveRequest[] }));
     const updated = leaves.find((l) => l.id === leaveId);
-    if (!updated) throw new Error('Leave not found after cancellation.');
-    return { leave: updated };
+    if (updated) return { leave: updated };
+
+    // Portal deleted the record from recent leaves
+    const nowIso = new Date().toISOString();
+    return {
+      leave: {
+        id: leaveId,
+        portalLeaveId: leaveId,
+        leaveType: 'Other/Leave',
+        hostelRoom: stored.hostelRoom ?? 'Hostel',
+        parentCommunication: 'WhatsApp',
+        approvalFrom: 'Father',
+        hourWise: false,
+        isHalfDay: false,
+        fromDt: nowIso,
+        toDt: nowIso,
+        reason: '',
+        status: 'Cancelled',
+        lastCallDate: nowIso,
+        lastSyncedAt: nowIso,
+      },
+    };
   },
 
   async getPresets(): Promise<{ presets: LeavePreset[] }> {

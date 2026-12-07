@@ -298,7 +298,11 @@ export function App() {
   const handleCancelLeave = async (leaveId: string) => {
     const res = await api.cancelLeave(leaveId);
     setLeaves((prev) => {
-      const next = prev.map((l) => (l.id === leaveId ? res.leave : l));
+      // In real mode, deleted leaves are removed; in mock mode they stay with status Cancelled
+      const next =
+        session?.mode === 'real' && res.leave.reason === ''
+          ? prev.filter((l) => l.id !== leaveId)
+          : prev.map((l) => (l.id === leaveId ? res.leave : l));
       previousLeavesRef.current = next;
       return next;
     });
