@@ -24,6 +24,15 @@ allprojects {
     }
 }
 
+subprojects { project ->
+    project.afterEvaluate {
+        def javaExt = project.extensions.findByType(org.gradle.api.plugins.JavaPluginExtension)
+        if (javaExt != null) {
+            javaExt.toolchain.languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(25))
+        }
+    }
+}
+
 task clean(type: Delete) {
     delete rootProject.buildDir
 }

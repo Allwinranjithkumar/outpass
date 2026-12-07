@@ -42,26 +42,26 @@ export function HomeView({
 
   return (
     <div className="space-y-6">
-      {/* Student College ID Card (compact, clean) */}
+      {/* Student College ID Card (clean layout matching Leave card) */}
       {session?.rollNumber && (
         <section
           aria-label="Student profile"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-neutral-200/80 bg-white px-5 py-4 shadow-[0_8px_24px_-12px_rgba(11,11,13,0.08)]"
+          className="rounded-3xl border border-neutral-200/80 bg-white p-5 shadow-[0_12px_32px_-16px_rgba(11,11,13,0.1)]"
         >
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
               College ID
-            </p>
-            <p className="font-mono text-sm font-bold text-neutral-950">{session.rollNumber}</p>
-            <p className="mt-0.5 text-sm font-semibold text-neutral-800">
-              {session.studentName ?? `Student ${session.rollNumber}`}
-            </p>
+            </span>
+            <span className="rounded-full bg-[#F3EFEA] px-3 py-0.5 font-mono text-xs font-semibold text-neutral-900">
+              {session.rollNumber}
+            </span>
           </div>
-
-          <div className="rounded-2xl bg-[#F7F6F3] px-3.5 py-2 text-right text-xs">
-            <p className="font-semibold text-neutral-900">{session.hostelRoom ?? 'Hostel Room'}</p>
-            {session.year && <p className="text-neutral-500">{session.year}</p>}
-          </div>
+          <p className="mt-3 text-xl font-bold tracking-tight text-neutral-950">
+            {session.studentName ?? `Student ${session.rollNumber}`}
+          </p>
+          <p className="mt-1 text-xs text-neutral-500">
+            {[session.hostelRoom, session.year].filter(Boolean).join(' • ') || 'Hostel Resident'}
+          </p>
         </section>
       )}
 

@@ -141,4 +141,61 @@ describe('HostelLeave App', () => {
       expect(screen.getByText(/session \(forenoon or afternoon\) is required/i)).toBeInTheDocument();
     });
   });
+
+  it('sends Parent Approved and Warden Approved notifications when approval steps advance', async () => {
+    let stage = 0;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.endsWith('/api/auth/status')) {
+        return new Response(JSON.stringify(mockSession), { status: 200 });
+      }
+      if (url.endsWith('/api/presets')) {
+        return new Response(JSON.stringify({ presets: mockPresets }), { status: 200 });
+      }
+      if (url.endsWith('/api/leaves')) {
+        const leave =
+          stage === 0
+            ? {
+                ...mockLeaves[0],
+                status: 'Pending',
+                approvalSteps: [
+                  { id: 's1', leaveId: 'lv-1', approverRole: 'Parent (Father)', status: 'Pending' },
+                  { id: 's2', leaveId: 'lv-1', approverRole: 'Deputy Warden', status: 'Pending' },
+                ],
+              }
+            : stage === 1
+              ? {
+                  ...mockLeaves[0],
+                  status: 'Pending',
+                  approvalSteps: [
+                    { id: 's1', leaveId: 'lv-1', approverRole: 'Parent (Father)', status: 'Approved' },
+                    { id: 's2', leaveId: 'lv-1', approverRole: 'Deputy Warden', status: 'Pending' },
+                  ],
+                }
+              : {
+                  ...mockLeaves[0],
+                  status: 'Approved',
+                  approvalSteps: [
+                    { id: 's1', leaveId: 'lv-1', approverRole: 'Parent (Father)', status: 'Approved' },
+                    { id: 's2', leaveId: 'lv-1', approverRole: 'Deputy Warden', status: 'Approved' },
+                  ],
+                };
+        return new Response(JSON.stringify({ leaves: [leave], session: mockSession }), { status: 200 });
+      }
+      return new Response(JSON.stringify({}), { status: 404 });
+    });
+
+    render(<App />);
+    const checkBtn = await screen.findByRole('button', { name: /check status/i });
+
+    // Step 1: Parent approves
+    stage = 1;
+    fireEvent.click(checkBtn);
+    expect(await screen.findByText('Parent Approved')).toBeInTheDocument();
+
+    // Step 2: Warden approves
+    stage = 2;
+    fireEvent.click(screen.getByRole('button', { name: /check status/i }));
+    expect(await screen.findByText('Warden Approved')).toBeInTheDocument();
+  });
 });

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { LocalNotifications } from '@capacitor/local-notifications';
 import {
   AlertTriangle,
   Bell,
@@ -70,7 +72,22 @@ export function App() {
         setActiveToast(null);
       }, 5000);
 
-      if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
+      if (Capacitor.isNativePlatform()) {
+        void LocalNotifications.schedule({
+          notifications: [
+            {
+              id: Math.floor(Date.now() % 2147483647),
+              title,
+              body: message,
+              schedule: { at: new Date(Date.now() + 200) },
+            },
+          ],
+        }).catch(() => {});
+      } else if (
+        typeof window !== 'undefined' &&
+        'Notification' in window &&
+        Notification.permission === 'granted'
+      ) {
         new Notification(title, { body: message });
       }
     },
@@ -166,6 +183,9 @@ export function App() {
 
   useEffect(() => {
     void bootstrap();
+    if (Capacitor.isNativePlatform()) {
+      void LocalNotifications.requestPermissions().catch(() => {});
+    }
     api
       .getHealth()
       .then((h) => {
@@ -350,7 +370,6 @@ export function App() {
                 Outpass.
               </h1>
               <p className="truncate text-[11px] font-medium text-neutral-400">
-                {session?.hostelRoom ? `${session.hostelRoom} • ` : ''}
                 Synced {formatRelativeSync(session?.lastSyncedAt)}
               </p>
             </div>
