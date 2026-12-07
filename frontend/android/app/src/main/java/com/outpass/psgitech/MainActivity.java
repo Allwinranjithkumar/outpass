@@ -17,13 +17,13 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(
             this,
-            SystemBarStyle.dark(Color.parseColor("#0B0B0D")),
+            SystemBarStyle.light(Color.parseColor("#F7F6F3"), Color.parseColor("#F7F6F3")),
             SystemBarStyle.light(Color.WHITE, Color.WHITE)
         );
 
         View content = findViewById(android.R.id.content);
         if (content != null) {
-            content.setBackgroundColor(Color.parseColor("#0B0B0D"));
+            content.setBackgroundColor(Color.parseColor("#F7F6F3"));
             ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
                 Insets bars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()

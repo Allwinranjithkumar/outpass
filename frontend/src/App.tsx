@@ -386,29 +386,29 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#F7F6F3] pb-24 text-neutral-950">
-      {/* Jet-Black Top Header Block (bankme. inspired) */}
-      <header className="sticky top-0 z-30 rounded-b-3xl bg-[#0B0B0D] text-white shadow-lg">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-4">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-sm font-extrabold tracking-tight text-white">
+      {/* Floating Dynamic Island Header */}
+      <header className="sticky top-0 z-30 mx-auto max-w-md px-4 pt-3">
+        <div className="flex items-center justify-between gap-2.5 rounded-full bg-[#0B0B0D] px-3.5 py-2 text-white shadow-[0_16px_40px_-12px_rgba(11,11,13,0.45)]">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-xs font-extrabold tracking-tight text-white">
               OP
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="text-lg font-extrabold leading-tight tracking-tight text-white">
+              <h1 className="text-sm font-extrabold leading-tight tracking-tight text-white">
                 Outpass.
               </h1>
-              <p className="truncate text-[11px] font-medium text-neutral-400">
+              <p className="truncate text-[10px] font-medium text-neutral-400">
                 Synced {formatRelativeSync(session?.lastSyncedAt)}
               </p>
             </div>
           </div>
 
-          <div className="relative flex shrink-0 items-center gap-2">
+          <div className="relative flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={handleToggleNotif}
               aria-label="Notifications"
-              className="relative flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full bg-white/10 px-2.5 text-white transition hover:bg-white/20"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
             >
               <Bell className="h-4 w-4" aria-hidden="true" />
               {unreadCount > 0 && (
@@ -422,9 +422,9 @@ export function App() {
               type="button"
               onClick={() => void handleLogout()}
               aria-label="Sign out"
-              className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-semibold text-white transition hover:bg-white/20"
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Sign out</span>
             </button>
 
