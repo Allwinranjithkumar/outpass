@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { App } from './App';
+import { isNewerVersion } from './utils/updater';
 
 const mockLeaves = [
   {
@@ -197,5 +198,12 @@ describe('HostelLeave App', () => {
     stage = 2;
     fireEvent.click(screen.getByRole('button', { name: /check status/i }));
     expect(await screen.findByText('Warden Approved')).toBeInTheDocument();
+  });
+
+  it('compares semantic versions for in-app update banner', () => {
+    expect(isNewerVersion('v1.0.1', '1.0.0')).toBe(true);
+    expect(isNewerVersion('v1.1.0', '1.0.0')).toBe(true);
+    expect(isNewerVersion('v1.0.0', '1.0.0')).toBe(false);
+    expect(isNewerVersion('v0.9.9', '1.0.0')).toBe(false);
   });
 });

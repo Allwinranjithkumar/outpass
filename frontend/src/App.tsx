@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   Bell,
   CheckCircle2,
+  Download,
   Home,
   ListChecks,
   LogOut,
@@ -20,6 +21,7 @@ import type {
 } from '@hostel-leave/shared';
 import { api } from './api/client';
 import { formatRelativeSync, toLocalInputValue } from './utils/dates';
+import { checkForAppUpdate, type AppUpdateInfo } from './utils/updater';
 import { HomeView } from './components/HomeView';
 import { LeaveListView } from './components/LeaveListView';
 import { ApplyModal } from './components/ApplyModal';
@@ -50,6 +52,7 @@ export function App() {
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [activeToast, setActiveToast] = useState<AppNotification | null>(null);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
   const previousLeavesRef = useRef<LeaveRequest[]>([]);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -186,6 +189,9 @@ export function App() {
     if (Capacitor.isNativePlatform()) {
       void LocalNotifications.requestPermissions().catch(() => {});
     }
+    void checkForAppUpdate().then((info) => {
+      if (info) setUpdateInfo(info);
+    });
     api
       .getHealth()
       .then((h) => {
@@ -473,6 +479,39 @@ export function App() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-2xl px-4 pt-5">
+        {updateInfo && (
+          <div
+            role="status"
+            className="mb-4 flex items-center justify-between gap-3 rounded-3xl border border-[#D6CEF0] bg-[#E5DFF7] px-4 py-3 text-neutral-950"
+          >
+            <div className="min-w-0 flex-1 text-xs">
+              <p className="font-bold">Update Available (v{updateInfo.version})</p>
+              <p className="truncate text-neutral-700">
+                A newer Outpass release is ready to install.
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <a
+                href={updateInfo.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#0B0B0D] px-3.5 text-xs font-semibold text-white hover:bg-neutral-800"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Update
+              </a>
+              <button
+                type="button"
+                onClick={() => setUpdateInfo(null)}
+                aria-label="Dismiss update banner"
+                className="flex h-7 w-7 items-center justify-center rounded-full text-neutral-600 hover:bg-black/10"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {error && (
           <div
             role="alert"
