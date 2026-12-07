@@ -8,6 +8,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
     "@hostel-leave/shared": "*",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",

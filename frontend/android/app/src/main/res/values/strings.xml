@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Outpass</string>
+    <string name="title_activity_main">Outpass</string>
+    <string name="package_name">com.outpass.psgitech</string>
+    <string name="custom_url_scheme">com.outpass.psgitech</string>
+</resources>

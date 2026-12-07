@@ -82,3 +82,50 @@ export function formatRelativeSync(iso?: string): string {
   if (diffMin < 60) return `${diffMin}m ago`;
   return new Date(iso).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 }
+
+function formatDurationCompact(ms: number): string {
+  const totalMinutes = Math.max(1, Math.round(ms / 60000));
+  const days = Math.floor(totalMinutes / (60 * 24));
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+  const mins = totalMinutes % 60;
+  if (days > 0) return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+  if (hours > 0) return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+  return `${mins}m`;
+}
+
+export function getLeaveCountdownLabel(
+  fromDt: string,
+  toDt: string,
+  status: string,
+  now = Date.now()
+): string | null {
+  if (status !== 'Pending' && status !== 'Approved') return null;
+  const start = new Date(fromDt).getTime();
+  const end = new Date(toDt).getTime();
+  if (Number.isNaN(start) || Number.isNaN(end)) return null;
+
+  if (now < start) {
+    return `Starts in ${formatDurationCompact(start - now)}`;
+  }
+  if (now >= start && now <= end) {
+    return `Active • Returns in ${formatDurationCompact(end - now)}`;
+  }
+  return 'Completed';
+}
+
+export function buildParentShareMessage(leave: {
+  leaveType: string;
+  portalLeaveId: string;
+  fromDt: string;
+  toDt: string;
+  reason: string;
+  status: string;
+}): string {
+  return [
+    `Hostel Leave (${leave.portalLeaveId}) - ${leave.status}`,
+    `Type: ${leave.leaveType}`,
+    `From: ${formatDisplayDateTime(leave.fromDt)}`,
+    `To: ${formatDisplayDateTime(leave.toDt)}`,
+    `Reason: ${leave.reason}`,
+  ].join('\n');
+}

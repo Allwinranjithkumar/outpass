@@ -15,7 +15,7 @@ const mockLeaves = [
     fromDt: '2026-12-07T16:00:00.000Z',
     toDt: '2026-12-07T18:00:00.000Z',
     reason: 'Dental visit',
-    status: 'Pending',
+    status: 'Approved',
     lastCallDate: '2026-12-06T10:00:00.000Z',
     lastSyncedAt: '2026-12-06T10:00:00.000Z',
   },
@@ -35,21 +35,31 @@ const mockPresets = [
   },
 ];
 
+const mockSession = {
+  authenticated: true,
+  mode: 'mock' as const,
+  rollNumber: '22CS001',
+  studentName: 'Allwin R',
+  department: 'B.E. CSE',
+  year: 'IV Year',
+  hostelRoom: 'B-Block - 314',
+  wardenName: 'Dr. S. Ramesh',
+  lastSyncedAt: new Date().toISOString(),
+};
+
 describe('HostelLeave App', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = typeof input === 'string' ? input : input.toString();
+      if (url.endsWith('/api/auth/status')) {
+        return new Response(JSON.stringify(mockSession), { status: 200 });
+      }
       if (url.endsWith('/api/leaves')) {
         return new Response(
           JSON.stringify({
             leaves: mockLeaves,
-            session: {
-              authenticated: true,
-              mode: 'mock',
-              studentName: 'Allwin R',
-              lastSyncedAt: new Date().toISOString(),
-            },
+            session: mockSession,
           }),
           { status: 200 }
         );
@@ -61,16 +71,54 @@ describe('HostelLeave App', () => {
     });
   });
 
-  it('renders home screen with next leave and preset cards', async () => {
+  it('shows college login screen when unauthenticated and signs in with college credentials', async () => {
+    let signedIn = false;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.endsWith('/api/auth/status')) {
+        return new Response(
+          JSON.stringify(signedIn ? mockSession : { authenticated: false, mode: 'mock' }),
+          { status: 200 }
+        );
+      }
+      if (url.endsWith('/api/auth/login')) {
+        signedIn = true;
+        return new Response(JSON.stringify(mockSession), { status: 200 });
+      }
+      if (url.endsWith('/api/leaves')) {
+        return new Response(JSON.stringify({ leaves: mockLeaves, session: mockSession }), {
+          status: 200,
+        });
+      }
+      if (url.endsWith('/api/presets')) {
+        return new Response(JSON.stringify({ presets: mockPresets }), { status: 200 });
+      }
+      return new Response(JSON.stringify({}), { status: 404 });
+    });
+
+    render(<App />);
+    const rollInput = await screen.findByLabelText(/college roll no/i);
+    const pwdInput = screen.getByLabelText(/college portal password/i);
+    fireEvent.change(rollInput, { target: { value: '22CS001' } });
+    fireEvent.change(pwdInput, { target: { value: 'psg@2026' } });
+    fireEvent.click(screen.getByRole('button', { name: /sign in to portal/i }));
+
+    expect(await screen.findByText('Dental visit')).toBeInTheDocument();
+    expect(screen.getAllByText('22CS001').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renders home screen with next leave, permission summary, and preset cards', async () => {
     render(<App />);
     expect(await screen.findByText('Dental visit')).toBeInTheDocument();
     expect(screen.getByText('Evening Outing')).toBeInTheDocument();
+    expect(screen.getByText(/parent:.*→ warden:/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /apply leave/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /notifications/i })).toBeInTheDocument();
   });
 
   it('opens pre-filled apply modal when tapping a preset card', async () => {
     render(<App />);
-    const presetBtn = await screen.findByRole('button', { name: /evening outing/i });
+    const presetBtn = await screen.findByRole('button', { name: /^evening outing/i });
     fireEvent.click(presetBtn);
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();

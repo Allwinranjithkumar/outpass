@@ -10,9 +10,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'HostelLeave — PSG iTech',
-        short_name: 'HostelLeave',
-        description: 'Fast mobile-first hostel leave companion app',
+        name: 'Outpass — PSG iTech',
+        short_name: 'Outpass',
+        description: 'Fast mobile-first hostel outpass & leave app',
         theme_color: '#090d16',
         background_color: '#090d16',
         display: 'standalone',

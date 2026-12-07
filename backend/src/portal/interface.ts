@@ -3,6 +3,7 @@ import type {
   LeaveApplyInput,
   LeaveRequest,
   PortalSessionInfo,
+  StudentDirectoryEntry,
 } from '@hostel-leave/shared';
 
 export class PortalError extends Error {
@@ -28,4 +29,17 @@ export interface PortalClient {
   applyLeave(input: LeaveApplyInput): Promise<LeaveRequest>;
   getApprovalDetails(leaveId: string): Promise<ApprovalStep[]>;
   cancelLeave(leaveId: string): Promise<LeaveRequest>;
+  getDemoStudents?(): StudentDirectoryEntry[];
+  simulateApproval?(
+    leaveId: string,
+    decision: 'Approved' | 'Rejected',
+    remark?: string,
+    step?: 'parent' | 'warden'
+  ): Promise<LeaveRequest>;
+  updateProfile?(profile: {
+    studentName?: string;
+    department?: string;
+    year?: string;
+    hostelRoom?: string;
+  }): Promise<PortalSessionInfo>;
 }

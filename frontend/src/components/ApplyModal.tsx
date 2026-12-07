@@ -125,21 +125,21 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/80 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-neutral-950/60 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="apply-modal-title"
     >
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-slate-800 bg-slate-900 p-5 shadow-2xl sm:rounded-3xl">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h2 id="apply-modal-title" className="text-lg font-semibold text-white">
+      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-neutral-200 bg-white p-5 text-neutral-950 shadow-2xl sm:rounded-3xl">
+        <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+          <h2 id="apply-modal-title" className="text-lg font-bold text-neutral-950">
             Apply Hostel Leave
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close leave form"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950"
           >
             <X className="h-5 w-5" />
           </button>
@@ -147,7 +147,7 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
 
         {/* Quick date/time chips */}
         <div className="mt-4">
-          <p className="text-xs font-medium text-slate-400">Quick Date & Time</p>
+          <p className="text-xs font-semibold text-neutral-500">Quick Date & Time</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {quickRanges.map((chip) => (
               <button
@@ -158,7 +158,7 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
                   setToDt(chip.toDt);
                   handleToggleHourWise(chip.hourWise);
                 }}
-                className="min-h-[38px] rounded-full border border-slate-700 bg-slate-800/80 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500 hover:text-white"
+                className="min-h-[38px] rounded-full border border-neutral-200 bg-[#F7F6F3] px-3.5 py-1.5 text-xs font-semibold text-neutral-800 transition hover:border-neutral-950 hover:bg-white"
               >
                 {chip.label}
               </button>
@@ -168,20 +168,20 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
 
         <form onSubmit={handleFormSubmit} className="mt-4 space-y-4" noValidate>
           {submitError && (
-            <div role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-200">
+            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
               {submitError}
             </div>
           )}
 
           <div>
-            <label htmlFor="leave-type" className="block text-xs font-medium text-slate-300">
+            <label htmlFor="leave-type" className="block text-xs font-semibold text-neutral-700">
               Leave Type *
             </label>
             <select
               id="leave-type"
               value={leaveType}
               onChange={(e) => setLeaveType(e.target.value as LeaveType)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className="mt-1 min-h-[44px] w-full rounded-2xl border border-neutral-200 bg-[#F7F6F3] px-3 text-sm text-neutral-950 focus:border-neutral-950 focus:bg-white focus:outline-none"
             >
               {LEAVE_TYPES.map((lt) => (
                 <option key={lt} value={lt}>
@@ -189,19 +189,19 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
                 </option>
               ))}
             </select>
-            {errors.leaveType && <p className="mt-1 text-xs text-rose-400">{errors.leaveType}</p>}
+            {errors.leaveType && <p className="mt-1 text-xs text-rose-600">{errors.leaveType}</p>}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="parent-comm" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="parent-comm" className="block text-xs font-semibold text-neutral-700">
                 Parent Communication
               </label>
               <select
                 id="parent-comm"
                 value={parentCommunication}
                 onChange={(e) => setParentCommunication(e.target.value as ParentCommunication)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-neutral-200 bg-[#F7F6F3] px-3 text-sm text-neutral-950 focus:border-neutral-950 focus:bg-white focus:outline-none"
               >
                 {PARENT_COMMUNICATIONS.map((c) => (
                   <option key={c} value={c}>
@@ -212,14 +212,14 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
             </div>
 
             <div>
-              <label htmlFor="approval-from" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="approval-from" className="block text-xs font-semibold text-neutral-700">
                 Approval From *
               </label>
               <select
                 id="approval-from"
                 value={approvalFrom}
                 onChange={(e) => setApprovalFrom(e.target.value as ApprovalFrom)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-neutral-200 bg-[#F7F6F3] px-3 text-sm text-neutral-950 focus:border-neutral-950 focus:bg-white focus:outline-none"
               >
                 {APPROVAL_FROM_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -227,28 +227,28 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
                   </option>
                 ))}
               </select>
-              {errors.approvalFrom && <p className="mt-1 text-xs text-rose-400">{errors.approvalFrom}</p>}
+              {errors.approvalFrom && <p className="mt-1 text-xs text-rose-600">{errors.approvalFrom}</p>}
             </div>
           </div>
 
           {/* Checkboxes + Session */}
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-sm text-slate-200">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-neutral-200 bg-[#F7F6F3] p-3">
+            <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-sm font-medium text-neutral-800">
               <input
                 type="checkbox"
                 checked={hourWise}
                 onChange={(e) => handleToggleHourWise(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-600 bg-slate-900 text-indigo-500 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-neutral-300 text-neutral-950 focus:ring-neutral-950"
               />
               Hour Wise?
             </label>
 
-            <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-sm text-slate-200">
+            <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-sm font-medium text-neutral-800">
               <input
                 type="checkbox"
                 checked={isHalfDay}
                 onChange={(e) => handleToggleHalfDay(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-600 bg-slate-900 text-indigo-500 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-neutral-300 text-neutral-950 focus:ring-neutral-950"
               />
               Is Half Day?
             </label>
@@ -262,7 +262,7 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
                 disabled={!isHalfDay}
                 value={session}
                 onChange={(e) => setSession(e.target.value as SessionOption)}
-                className="min-h-[40px] w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 text-sm text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="min-h-[40px] w-full rounded-xl border border-neutral-200 bg-white px-2.5 text-sm text-neutral-950 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <option value="">-- select session --</option>
                 {SESSION_OPTIONS.map((s) => (
@@ -274,13 +274,13 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
             </div>
           </div>
           {(errors.isHalfDay || errors.session) && (
-            <p className="text-xs text-rose-400">{errors.isHalfDay ?? errors.session}</p>
+            <p className="text-xs text-rose-600">{errors.isHalfDay ?? errors.session}</p>
           )}
 
           {/* From & To Date */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="from-dt" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="from-dt" className="block text-xs font-semibold text-neutral-700">
                 From Date & Time *
               </label>
               <input
@@ -288,13 +288,13 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
                 type="datetime-local"
                 value={fromDt}
                 onChange={(e) => setFromDt(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-neutral-200 bg-[#F7F6F3] px-3 text-sm text-neutral-950 focus:border-neutral-950 focus:bg-white focus:outline-none"
               />
-              {errors.fromDt && <p className="mt-1 text-xs text-rose-400">{errors.fromDt}</p>}
+              {errors.fromDt && <p className="mt-1 text-xs text-rose-600">{errors.fromDt}</p>}
             </div>
 
             <div>
-              <label htmlFor="to-dt" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="to-dt" className="block text-xs font-semibold text-neutral-700">
                 To Date & Time *
               </label>
               <input
@@ -302,14 +302,14 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
                 type="datetime-local"
                 value={toDt}
                 onChange={(e) => setToDt(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-2xl border border-neutral-200 bg-[#F7F6F3] px-3 text-sm text-neutral-950 focus:border-neutral-950 focus:bg-white focus:outline-none"
               />
-              {errors.toDt && <p className="mt-1 text-xs text-rose-400">{errors.toDt}</p>}
+              {errors.toDt && <p className="mt-1 text-xs text-rose-600">{errors.toDt}</p>}
             </div>
           </div>
 
           <div>
-            <label htmlFor="leave-reason" className="block text-xs font-medium text-slate-300">
+            <label htmlFor="leave-reason" className="block text-xs font-semibold text-neutral-700">
               Leave Reason *
             </label>
             <input
@@ -318,14 +318,14 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
               placeholder="e.g. Home, Hospital, Outing"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+              className="mt-1 min-h-[44px] w-full rounded-2xl border border-neutral-200 bg-[#F7F6F3] px-3 text-sm text-neutral-950 placeholder:text-neutral-400 focus:border-neutral-950 focus:bg-white focus:outline-none"
             />
-            {errors.reason && <p className="mt-1 text-xs text-rose-400">{errors.reason}</p>}
+            {errors.reason && <p className="mt-1 text-xs text-rose-600">{errors.reason}</p>}
           </div>
 
           {onSavePreset && (
             <div>
-              <label htmlFor="save-preset-name" className="block text-xs font-medium text-slate-400">
+              <label htmlFor="save-preset-name" className="block text-xs font-semibold text-neutral-500">
                 Save as Preset (optional)
               </label>
               <input
@@ -334,7 +334,7 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
                 placeholder="e.g. Friday Home"
                 value={saveAsPresetName}
                 onChange={(e) => setSaveAsPresetName(e.target.value)}
-                className="mt-1 min-h-[40px] w-full rounded-xl border border-slate-800 bg-slate-950/70 px-3 text-sm text-white placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none"
+                className="mt-1 min-h-[40px] w-full rounded-2xl border border-neutral-200 bg-[#F7F6F3] px-3 text-sm text-neutral-950 placeholder:text-neutral-400 focus:border-neutral-950 focus:bg-white focus:outline-none"
               />
             </div>
           )}
@@ -343,14 +343,14 @@ export function ApplyModal({ initialValues, onClose, onSubmit, onSavePreset }: A
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[48px] flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 text-sm font-medium text-slate-200 hover:bg-slate-700"
+              className="min-h-[48px] flex-1 rounded-full border border-neutral-300 bg-white px-4 text-sm font-semibold text-neutral-800 hover:bg-neutral-100"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-[48px] flex-[2] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+              className="flex min-h-[48px] flex-[2] items-center justify-center gap-2 rounded-full bg-[#0B0B0D] px-4 text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               {submitting ? 'Submitting...' : 'Submit Leave'}

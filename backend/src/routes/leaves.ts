@@ -44,6 +44,27 @@ export function createLeavesRouter(portal: PortalClient): Router {
     }
   });
 
+  router.post('/:id/simulate-approval', async (req, res, next) => {
+    try {
+      if (!portal.simulateApproval) {
+        res.status(501).json({
+          error: 'Approval simulation is only available in mock mode.',
+          code: 'NOT_SUPPORTED',
+        });
+        return;
+      }
+      const decision = req.body?.decision === 'Rejected' ? 'Rejected' : 'Approved';
+      const remark = typeof req.body?.remark === 'string' ? req.body.remark : undefined;
+      const step =
+        req.body?.step === 'parent' || req.body?.step === 'warden' ? req.body.step : undefined;
+      const updated = await portal.simulateApproval(req.params.id, decision, remark, step);
+      const steps = await portal.getApprovalDetails(req.params.id);
+      res.json({ leave: updated, steps });
+    } catch (err) {
+      next(err);
+    }
+  });
+
   router.delete('/:id', async (req, res, next) => {
     try {
       const cancelled = await portal.cancelLeave(req.params.id);

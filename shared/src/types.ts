@@ -62,6 +62,7 @@ export interface LeaveRequest {
   status: LeaveStatus;
   lastCallDate: string;
   lastSyncedAt: string;
+  approvalSteps?: ApprovalStep[];
 }
 
 export interface ApprovalStep {
@@ -101,7 +102,21 @@ export interface CreatePresetInput {
 export interface PortalSessionInfo {
   authenticated: boolean;
   mode: 'mock' | 'real';
+  rollNumber?: string;
   studentName?: string;
+  department?: string;
+  year?: string;
   hostelRoom?: string;
+  wardenName?: string;
+  defaultApprovalFrom?: ApprovalFrom;
+  defaultParentCommunication?: ParentCommunication;
   lastSyncedAt?: string;
+}
+
+export interface StudentDirectoryEntry {
+  rollNumber: string;
+  studentName: string;
+  department: string;
+  year: string;
+  hostelRoom: string;
 }
