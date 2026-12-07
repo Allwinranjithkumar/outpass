@@ -55,6 +55,7 @@ export function App() {
   const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
   const previousLeavesRef = useRef<LeaveRequest[]>([]);
   const toastTimerRef = useRef<number | null>(null);
+  const lastRefreshAtRef = useRef<number>(0);
 
   const pushNotification = useCallback(
     (title: string, message: string, tone: AppNotification['tone'] = 'info') => {
@@ -99,8 +100,12 @@ export function App() {
 
   const loadAuthenticatedData = useCallback(
     async (isRefresh = false) => {
-      if (isRefresh) setCheckingStatus(true);
-      else setLoading(true);
+      if (isRefresh) {
+        lastRefreshAtRef.current = Date.now();
+        setCheckingStatus(true);
+      } else {
+        setLoading(true);
+      }
       setError(null);
       try {
         const [leavesRes, presetsRes] = await Promise.all([api.getLeaves(), api.getPresets()]);
@@ -202,7 +207,7 @@ export function App() {
       .catch(() => {});
   }, [bootstrap]);
 
-  // Polite background polling when at least one leave is Pending so Parent/Warden approvals trigger notifications
+  // Polite background polling + instant refresh on app resume when any leave is Pending
   useEffect(() => {
     if (!session?.authenticated) return;
     const hasPending = leaves.some((l) => l.status === 'Pending');
@@ -212,7 +217,20 @@ export function App() {
       void loadAuthenticatedData(true);
     }, pollIntervalSeconds * 1000);
 
-    return () => window.clearInterval(timer);
+    const refreshOnResume = () => {
+      if (document.visibilityState === 'hidden') return;
+      if (Date.now() - lastRefreshAtRef.current < 5000) return;
+      void loadAuthenticatedData(true);
+    };
+
+    window.addEventListener('focus', refreshOnResume);
+    document.addEventListener('visibilitychange', refreshOnResume);
+
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refreshOnResume);
+      document.removeEventListener('visibilitychange', refreshOnResume);
+    };
   }, [session?.authenticated, leaves, pollIntervalSeconds, loadAuthenticatedData]);
 
   const handleLogin = async (username: string, password: string) => {
@@ -580,7 +598,12 @@ export function App() {
           </button>
           <button
             type="button"
-            onClick={() => setTab('leaves')}
+            onClick={() => {
+              setTab('leaves');
+              if (leaves.some((l) => l.status === 'Pending') && Date.now() - lastRefreshAtRef.current >= 5000) {
+                void loadAuthenticatedData(true);
+              }
+            }}
             className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-2xl text-xs font-semibold transition ${
               tab === 'leaves' ? 'text-neutral-950' : 'text-neutral-400 hover:text-neutral-700'
             }`}

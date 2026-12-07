@@ -434,10 +434,16 @@ export class RealPortalClient implements PortalClient {
   async cancelLeave(leaveId: string): Promise<LeaveRequest> {
     this.ensureAuthenticated();
     const base = this.baseUrl.replace(/\/+$/, '');
-    const res = await this.authedFetch(
+    let res = await this.authedFetch(
       `${base}/Hostel/api/hostel-security/student-leave/${encodeURIComponent(leaveId)}?id=${encodeURIComponent(leaveId)}`,
       { method: 'DELETE' }
     );
+    if (res.status === 404 || res.status === 405) {
+      res = await this.authedFetch(
+        `${base}/Hostel/api/hostel-security/student-leave/${encodeURIComponent(leaveId)}`,
+        { method: 'DELETE' }
+      );
+    }
     if (!res.ok) {
       throw new PortalError(
         `Unable to cancel leave ${leaveId} on portal (status ${res.status}).`,

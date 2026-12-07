@@ -443,11 +443,19 @@ export const mobilePortalApi = {
     const stored = loadStoredSession();
     if (!stored) throw new Error('Please sign in with your college hostel login.');
 
-    await nativeJson<unknown>(
-      `${BASE_URL}/Hostel/api/hostel-security/student-leave/${encodeURIComponent(leaveId)}?id=${encodeURIComponent(leaveId)}`,
-      'DELETE',
-      stored.accessToken
-    );
+    try {
+      await nativeJson<unknown>(
+        `${BASE_URL}/Hostel/api/hostel-security/student-leave/${encodeURIComponent(leaveId)}?id=${encodeURIComponent(leaveId)}`,
+        'DELETE',
+        stored.accessToken
+      );
+    } catch {
+      await nativeJson<unknown>(
+        `${BASE_URL}/Hostel/api/hostel-security/student-leave/${encodeURIComponent(leaveId)}`,
+        'DELETE',
+        stored.accessToken
+      );
+    }
 
     const { leaves } = await this.getLeaves().catch(() => ({ leaves: [] as LeaveRequest[] }));
     const updated = leaves.find((l) => l.id === leaveId);

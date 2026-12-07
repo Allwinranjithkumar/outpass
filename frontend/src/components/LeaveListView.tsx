@@ -60,13 +60,13 @@ export function LeaveListView({
     });
   }, [leaves, query, statusFilter]);
 
-  const toggleTimeline = async (leaveId: string) => {
+  const toggleTimeline = async (leaveId: string, existingSteps?: ApprovalStep[]) => {
     if (expandedId === leaveId) {
       setExpandedId(null);
       return;
     }
     setExpandedId(leaveId);
-    if (!stepsByLeave[leaveId]) {
+    if (!existingSteps?.length && !stepsByLeave[leaveId]) {
       setLoadingId(leaveId);
       try {
         const res = await api.getApprovalDetails(leaveId);
@@ -169,7 +169,10 @@ export function LeaveListView({
         <div className="space-y-3">
           {filteredLeaves.map((leave) => {
             const isExpanded = expandedId === leave.id;
-            const steps = stepsByLeave[leave.id];
+            const steps =
+              leave.approvalSteps && leave.approvalSteps.length > 0
+                ? leave.approvalSteps
+                : stepsByLeave[leave.id];
             const parentStep = steps?.[0];
             const nextStep: 'parent' | 'warden' =
               parentStep && parentStep.status === 'Approved' ? 'warden' : 'parent';
@@ -202,7 +205,7 @@ export function LeaveListView({
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-neutral-100 pt-3">
                   <button
                     type="button"
-                    onClick={() => void toggleTimeline(leave.id)}
+                    onClick={() => void toggleTimeline(leave.id, leave.approvalSteps)}
                     className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-neutral-900 hover:underline"
                   >
                     {isExpanded ? (
