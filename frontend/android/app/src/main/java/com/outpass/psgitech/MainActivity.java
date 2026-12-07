@@ -14,12 +14,12 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         EdgeToEdge.enable(
             this,
             SystemBarStyle.dark(Color.parseColor("#0B0B0D")),
             SystemBarStyle.light(Color.WHITE, Color.WHITE)
         );
-        super.onCreate(savedInstanceState);
 
         View content = findViewById(android.R.id.content);
         if (content != null) {
